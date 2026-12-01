@@ -1,0 +1,15 @@
+# The studio site bebebegames.com: an assets-only Worker (no script), so every request is a free static request.
+# Build first: node src/build.js (writes public/). Deploy: npx wrangler deploy (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+# in the environment, or `wrangler login`). The custom domains are created on the first deploy; the token needs Zone: Read,
+# Workers Routes: Edit and DNS: Edit for the zone bebebegames.com. No account id and no token in this file.
+name = "bebebegames"
+compatibility_date = "2026-10-01"
+workers_dev = false
+routes = [
+  { pattern = "bebebegames.com", custom_domain = true },
+  { pattern = "www.bebebegames.com", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"

@@ -1,0 +1,93 @@
+/* BeBeBe Games — the studio site. Neutral on purpose: every game brings its own colour (the card accent), the studio itself is ink on paper. */
+:root {
+  --paper: #f7f4ee;
+  --card: #ffffff;
+  --ink: #1f1d2b;
+  --muted: #5d5a6b;
+  --line: #e4dfd5;
+  --coral: #ff6b4a;
+  --sun: #ffc53d;
+  --teal: #2fb7a4;
+  --violet: #7b6cf6;
+  --radius: 22px;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16151d;
+    --card: #211f2b;
+    --ink: #f3f0ea;
+    --muted: #aaa6b8;
+    --line: #34313f;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 var(--font);
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.dots { display: inline-flex; align-items: center; gap: 4px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--coral); }
+.dots i:nth-child(2) { background: var(--sun); transform: translateY(-5px); }
+.dots i:nth-child(3) { background: var(--teal); }
+.word { white-space: nowrap; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+.word b { font-weight: 500; color: var(--muted); }
+.langs { display: flex; gap: 4px; font-size: 14px; font-weight: 700; }
+.langs a, .langs span { padding: 6px 9px; border-radius: 999px; text-decoration: none; color: var(--muted); }
+.langs a:hover { color: var(--ink); background: var(--line); }
+.langs span { color: var(--ink); background: var(--line); }
+
+/* hero */
+.hero { padding: 56px 0 40px; }
+.kicker { margin: 0 0 12px; font-size: 14px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); }
+h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 7vw, 68px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 900; }
+.lead { max-width: 58ch; margin: 20px 0 0; font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); }
+
+h2 { margin: 0 0 18px; font-size: 26px; letter-spacing: -0.01em; }
+h3 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; }
+
+/* game cards: each game sets --accent */
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.c-atrapar { --accent: var(--teal); --wash: #dff4ec; }
+.c-roomies { --accent: var(--violet); --wash: #e9e6ff; }
+@media (prefers-color-scheme: dark) {
+  .c-atrapar { --wash: #1d3a35; }
+  .c-roomies { --wash: #2c2950; }
+}
+.art { display: grid; place-items: center; height: 200px; background: var(--wash); }
+.art img { width: 136px; border-radius: 30px; box-shadow: 0 10px 24px rgb(0 0 0 / 0.18); }
+.flat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 136px; height: 136px; padding: 8px; border-radius: 26px; background: var(--card); box-shadow: 0 10px 24px rgb(0 0 0 / 0.14); }
+.flat i { border-radius: 12px; background: var(--coral); }
+.flat i:nth-child(2) { background: var(--sun); }
+.flat i:nth-child(3) { background: var(--teal); }
+.flat i:nth-child(4) { background: var(--violet); }
+.body { display: flex; flex-direction: column; flex: 1; padding: 24px; }
+.body > p { margin: 0 0 14px; }
+.kind { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: auto !important; padding-top: 6px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 800; text-decoration: none; }
+.card .btn { background: var(--accent); color: #fff; }
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.soon { font-size: 14px; font-weight: 700; color: var(--muted); }
+
+/* grown-ups + contact */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px 48px; padding: 64px 0 24px; }
+.two p { margin: 0; color: var(--muted); }
+.mail { display: inline-block; margin-top: 6px; font-weight: 800; color: var(--ink); }
+
+.foot { padding: 40px 0 48px; border-top: 1px solid var(--line); margin-top: 48px; font-size: 14px; color: var(--muted); }
+.foot p { margin: 0; }
+@media (max-width: 420px) { .word { font-size: 18px; } .langs a, .langs span { padding: 6px 6px; } }
