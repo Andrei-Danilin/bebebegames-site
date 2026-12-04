@@ -82,9 +82,7 @@ function page(lang) {
           </div>
         </article>
         <article class="card c-roomies">
-          <div class="art" aria-hidden="true">
-            <div class="flat"><i></i><i></i><i></i><i></i></div>
-          </div>
+          <div class="art"><img class="logo" src="/roomies.webp" width="640" height="278" alt=""></div>
           <div class="body">
             <p class="kind">${esc(t.roomiesKind)}</p>
             <h3>Roomies: Chaos Happens</h3>
