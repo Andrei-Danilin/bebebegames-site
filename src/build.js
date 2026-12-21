@@ -11,36 +11,42 @@ const SITE = "https://bebebegames.com";
 const LINKS = {
   atrapar: "https://atrapar.bebebegames.com/",
   roomies: "https://chaoshappens.com/",
-  email: "support@bebebegames.com"
+  email: "support@bebebegames.com",
+  // the Android closed test of BeBeBe Atrapar (Google Play): the testers' group, the opt-in page, the store page
+  androidGroup: "https://groups.google.com/g/bebebe-atrapar-testers",
+  androidOptIn: "https://play.google.com/apps/testing/com.bebebegames.atrapar",
+  androidStore: "https://play.google.com/store/apps/details?id=com.bebebegames.atrapar"
 };
+const ANDROID = "android/";
 const LANGS = Object.keys(TEXTS);
 const YEAR = new Date().getUTCFullYear();
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const prefix = lang => (lang === "en" ? "/" : `/${lang}/`);
 
-function head(t, lang, canonicalPath) {
-  const alternates = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${prefix(l)}">`).join("\n  ");
+// page = "" for the home page of a language, ANDROID for its Android test page; title overrides the site's title
+function head(t, lang, page = "", title = t.title) {
+  const alternates = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${prefix(l)}${page}">`).join("\n  ");
   return `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(t.title)}</title>
+  <title>${esc(title)}</title>
   <meta name="description" content="${esc(t.description)}">
   <meta name="color-scheme" content="light dark">
-  <link rel="canonical" href="${SITE}${canonicalPath}">
+  <link rel="canonical" href="${SITE}${prefix(lang)}${page}">
   ${alternates}
-  <link rel="alternate" hreflang="x-default" href="${SITE}/">
+  <link rel="alternate" hreflang="x-default" href="${SITE}/${page}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
 </head>`;
 }
 
-function header(t, lang) {
+function header(t, lang, page = "") {
   const langs = LANGS.map(l => (l === lang
     ? `<span aria-current="true">${l.toUpperCase()}</span>`
-    : `<a href="${prefix(l)}" hreflang="${l}" lang="${l}" title="${esc(TEXTS[l].langName)}">${l.toUpperCase()}</a>`)).join("");
+    : `<a href="${prefix(l)}${page}" hreflang="${l}" lang="${l}" title="${esc(TEXTS[l].langName)}">${l.toUpperCase()}</a>`)).join("");
   return `<header class="top wrap">
     <a class="brand" href="${prefix(lang)}" aria-label="BeBeBe Games">
       <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -56,7 +62,7 @@ const footer = t => `<footer class="foot wrap">
 
 function page(lang) {
   const t = TEXTS[lang];
-  return `${head(t, lang, prefix(lang))}
+  return `${head(t, lang)}
 <body>
   ${header(t, lang)}
   <main>
@@ -77,7 +83,7 @@ function page(lang) {
             <p>${esc(t.atraparText)}</p>
             <p class="actions">
               <a class="btn" href="${LINKS.atrapar}">${esc(t.atraparPlay)}</a>
-              <span class="soon">${esc(t.atraparStore)}</span>
+              <a class="btn alt" href="${prefix(lang)}${ANDROID}">${esc(t.atraparStore)}</a>
             </p>
           </div>
         </article>
@@ -113,9 +119,46 @@ function page(lang) {
 `;
 }
 
+// the Android test page of a language: what the test is, three steps with their links, what to do, where to write
+function androidPage(lang) {
+  const t = TEXTS[lang];
+  const step = (text, href, label) => `<li>${esc(text)}<br><a class="go" href="${href}">${esc(label)} →</a></li>`;
+  return `${head(t, lang, ANDROID, `${t.andTitle} — BeBeBe Atrapar`)}
+<body>
+  ${header(t, lang, ANDROID)}
+  <main class="wrap page c-atrapar">
+    <section class="hero">
+      <p class="kicker">BeBeBe Atrapar · Android</p>
+      <h1>${esc(t.andTitle)}</h1>
+      <p class="lead">${esc(t.andLead)}</p>
+    </section>
+    <section>
+      <h2>${esc(t.andHow)}</h2>
+      <ol class="steps">
+        ${step(t.andStep1, LINKS.androidGroup, t.andLink1)}
+        ${step(t.andStep2, LINKS.androidOptIn, t.andLink2)}
+        ${step(t.andStep3, LINKS.androidStore, t.andLink3)}
+      </ol>
+    </section>
+    <section>
+      <h2>${esc(t.andWhat)}</h2>
+      <ul class="todo">${t.andTodo.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </section>
+    <section>
+      <h2>${esc(t.andTell)}</h2>
+      <p>${esc(t.andTellText)}<br><a class="mail" href="mailto:${LINKS.email}">${LINKS.email}</a></p>
+      <p><a class="btn" href="${prefix(lang)}">${esc(t.andBack)}</a></p>
+    </section>
+  </main>
+  ${footer(t)}
+</body>
+</html>
+`;
+}
+
 function notFound() {
   const t = TEXTS.en;
-  return `${head(t, "en", "/")}
+  return `${head(t, "en")}
 <body>
   ${header(t, "en")}
   <main class="wrap hero">
@@ -136,10 +179,12 @@ function build() {
     const dir = lang === "en" ? OUT : path.join(OUT, lang);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "index.html"), page(lang));
+    fs.mkdirSync(path.join(dir, ANDROID), { recursive: true });
+    fs.writeFileSync(path.join(dir, ANDROID, "index.html"), androidPage(lang));
   }
   fs.writeFileSync(path.join(OUT, "404.html"), notFound());
   fs.cpSync(path.join(ROOT, "static"), OUT, { recursive: true });
-  console.log(`site: ${LANGS.join(", ")} + 404 → public/`);
+  console.log(`site: ${LANGS.join(", ")} (home + android) + 404 → public/`);
 }
 
 build();
