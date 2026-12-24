@@ -91,6 +91,7 @@ h3 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1
 .steps li, .todo li { margin: 0 0 14px; padding-left: 4px; }
 .steps li::marker { font-weight: 900; color: var(--accent); }
 .go { display: inline-block; margin-top: 4px; font-weight: 800; color: var(--accent); overflow-wrap: anywhere; }
+.steps .note { margin: 8px 0 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--wash); }
 .page .btn { margin-top: 18px; }
 
 /* grown-ups + contact */
