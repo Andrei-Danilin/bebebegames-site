@@ -122,7 +122,7 @@ function page(lang) {
 // the Android test page of a language: what the test is, three steps with their links, what to do, where to write
 function androidPage(lang) {
   const t = TEXTS[lang];
-  const step = (text, href, label) => `<li>${esc(text)}<br><a class="go" href="${href}">${esc(label)} →</a></li>`;
+  const step = (text, href, label, note = "") => `<li>${esc(text)}<br><a class="go" href="${href}">${esc(label)} →</a>${note && `<p class="note">${esc(note)}</p>`}</li>`;
   return `${head(t, lang, ANDROID, `${t.andTitle} — BeBeBe Atrapar`)}
 <body>
   ${header(t, lang, ANDROID)}
@@ -135,7 +135,7 @@ function androidPage(lang) {
     <section>
       <h2>${esc(t.andHow)}</h2>
       <ol class="steps">
-        ${step(t.andStep1, LINKS.androidGroup, t.andLink1)}
+        ${step(t.andStep1, LINKS.androidGroup, t.andLink1, t.andWait)}
         ${step(t.andStep2, LINKS.androidOptIn, t.andLink2)}
         ${step(t.andStep3, LINKS.androidStore, t.andLink3)}
       </ol>
